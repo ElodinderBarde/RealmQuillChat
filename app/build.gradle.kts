@@ -1,3 +1,4 @@
+import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -11,8 +12,9 @@ val serverUrl: String = providers.gradleProperty("realmquill.serverUrl").getOrEl
 // Release signature: keystore.properties in the project folder (not in Git, see README "Release signieren").
 // Without the file the release build stays unsigned; the debug build always works.
 val keystoreFile = rootProject.file("keystore.properties")
-val keystore = java.util.Properties().apply { if (keystoreFile.exists()) keystoreFile.inputStream().use(::load) }
-
+val keystore = Properties().apply {
+    if (keystoreFile.exists()) keystoreFile.inputStream().use { stream -> load(stream) }
+}
 android {
     namespace = "ch.elodin.realmquill.chat"
     compileSdk {
