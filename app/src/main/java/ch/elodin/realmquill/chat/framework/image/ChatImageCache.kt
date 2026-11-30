@@ -10,19 +10,21 @@ import kotlin.math.max
 
 /**
  * Images of the DM (maps up to 8 MB). Decoded at most [MAX_EDGE_PX] wide, so that a big map does not
- * fill the memory; the last images stay in memory for scrolling.
+ * fill the memory; the last images stay in memory for scrolling. An image belongs to a room: the source
+ * loads it with the token of that room.
  */
-class ChatImageCache(private val source: suspend (String) -> ByteArray?) {
+class ChatImageCache(private val source: suspend (token: String, key: String) -> ByteArray?) {
 
     private val cache = object : LruCache<String, ImageBitmap>(MAX_CACHE_BYTES) {
         override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * BYTES_PER_PIXEL
     }
 
-    suspend fun load(key: String): ImageBitmap? {
-        cache.get(key)?.let { return it }
-        val bytes = source(key) ?: return null
+    suspend fun load(token: String, key: String): ImageBitmap? {
+        val cacheKey = "$token/$key"
+        cache.get(cacheKey)?.let { return it }
+        val bytes = source(token, key) ?: return null
         val image = withContext(Dispatchers.Default) { decode(bytes) } ?: return null
-        cache.put(key, image)
+        cache.put(cacheKey, image)
         return image
     }
 

@@ -1,5 +1,7 @@
 package ch.elodin.realmquill.chat.framework.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -20,6 +23,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
@@ -49,48 +55,63 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ch.elodin.realmquill.chat.R
+import ch.elodin.realmquill.chat.adapter.ChatTab
+import ch.elodin.realmquill.chat.adapter.OpenRoomView
 import ch.elodin.realmquill.chat.entity.ChatMessage
+import ch.elodin.realmquill.chat.entity.ChatParticipant
 import ch.elodin.realmquill.chat.entity.ChatRoom
+import ch.elodin.realmquill.chat.usecase.ChatKey
 import ch.elodin.realmquill.chat.usecase.ChatProblem
-import ch.elodin.realmquill.chat.usecase.RoomState
+import ch.elodin.realmquill.chat.usecase.toggled
 import kotlinx.coroutines.launch
 
 /** Same limit as the server (ChatInteractor.MAX_TEXT_LENGTH). */
 private const val MAX_TEXT_LENGTH = 2000
 private const val MAX_INPUT_LINES = 4
 
+/**
+ * Open room: tabs for the room chat (to all) and the private chats (1:1 and group), "+ PM" for a new one.
+ * The open tab decides the recipients. Back: to the room list, the connection stays open.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RoomScreen(
-    state: RoomState,
-    recipientIds: List<Long>,
-    onToggleRecipient: (Long) -> Unit,
-    onSendToAll: () -> Unit,
-    onSend: suspend (String) -> Boolean,
+    view: OpenRoomView,
+    onBack: () -> Unit,
     onLeave: () -> Unit,
+    onSelectChat: (ChatKey) -> Unit,
+    onStartPrivateChat: (List<Long>) -> Unit,
+    onSend: suspend (String) -> Boolean,
     loadImage: suspend (String) -> ImageBitmap?,
 ) {
     var askLeave by rememberSaveable { mutableStateOf(false) }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    BackHandler(onBack = onBack)
+    val state = view.state
     val room = state.room
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(room?.sessionName ?: stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(
-                            text = room?.let { stringResource(R.string.status_line, it.participantName, connectionText(state.connection)) }
-                                ?: connectionText(state.connection),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                },
-                actions = { TextButton(onClick = { askLeave = true }) { Text(stringResource(R.string.leave)) } },
-            )
+            Column {
+                TopAppBar(
+                    navigationIcon = { TextButton(onClick = onBack) { Text(stringResource(R.string.rooms_back)) } },
+                    title = {
+                        Column {
+                            Text(room?.sessionName ?: stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                text = room?.let { stringResource(R.string.status_line, it.participantName, connectionText(state.connection)) }
+                                    ?: connectionText(state.connection),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    },
+                    actions = { TextButton(onClick = { askLeave = true }) { Text(stringResource(R.string.leave)) } },
+                )
+                if (room != null) ChatTabs(view.tabs, view.openKey, onSelectChat, onNewPrivateChat = { picking = true })
+            }
         },
         bottomBar = {
-            if (room != null) Composer(room, recipientIds, state.problem, onToggleRecipient, onSendToAll, onSend)
+            if (room != null) Composer(view.openKey, view.tabs, state.problem, onSend)
         },
     ) { padding ->
         if (room == null) {
@@ -98,8 +119,18 @@ fun RoomScreen(
                 Text(state.problem?.let { problemText(it) } ?: stringResource(R.string.status_connecting))
             }
         } else {
-            MessageList(state.messages, room, loadImage, Modifier.padding(padding))
+            MessageList(view.messages, room, loadImage, Modifier.padding(padding))
         }
+    }
+    if (picking && room != null) {
+        PrivateChatDialog(
+            others = room.otherParticipants,
+            onStart = { memberIds ->
+                picking = false
+                onStartPrivateChat(memberIds)
+            },
+            onDismiss = { picking = false },
+        )
     }
     if (askLeave) {
         AlertDialog(
@@ -115,6 +146,62 @@ fun RoomScreen(
             dismissButton = { TextButton(onClick = { askLeave = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
+}
+
+@Composable
+private fun ChatTabs(tabs: List<ChatTab>, openKey: ChatKey, onSelect: (ChatKey) -> Unit, onNewPrivateChat: () -> Unit) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        items(tabs, key = { it.key.value }) { tab ->
+            FilterChip(
+                selected = tab.key == openKey,
+                onClick = { onSelect(tab.key) },
+                label = {
+                    BadgedBox(badge = { if (tab.unread > 0) Badge { Text(tab.unread.toString()) } }) {
+                        Text(chatTitle(tab), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                },
+            )
+        }
+        item {
+            TextButton(onClick = onNewPrivateChat) { Text(stringResource(R.string.private_chat_new)) }
+        }
+    }
+}
+
+/** Members of a new private chat: one person for 1:1, several for a group. */
+@Composable
+private fun PrivateChatDialog(others: List<ChatParticipant>, onStart: (List<Long>) -> Unit, onDismiss: () -> Unit) {
+    var memberIds by remember { mutableStateOf(emptyList<Long>()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.private_chat_title)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.private_chat_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (others.isEmpty()) Text(stringResource(R.string.private_chat_nobody))
+                others.forEach { participant ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { memberIds = memberIds.toggled(participant.id) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = participant.id in memberIds, onCheckedChange = { memberIds = memberIds.toggled(participant.id) })
+                        Text(participantLabel(participant))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onStart(memberIds) }, enabled = memberIds.isNotEmpty()) {
+                Text(stringResource(R.string.private_chat_open))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable
@@ -147,16 +234,9 @@ private fun MessageList(
     }
 }
 
-/** Recipients ("Alle" or chosen players) and the text field. */
+/** Text field; the recipients follow from the open chat. */
 @Composable
-private fun Composer(
-    room: ChatRoom,
-    recipientIds: List<Long>,
-    problem: ChatProblem?,
-    onToggleRecipient: (Long) -> Unit,
-    onSendToAll: () -> Unit,
-    onSend: suspend (String) -> Boolean,
-) {
+private fun Composer(openKey: ChatKey, tabs: List<ChatTab>, problem: ChatProblem?, onSend: suspend (String) -> Boolean) {
     var text by rememberSaveable { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -169,6 +249,12 @@ private fun Composer(
             }
         }
     }
+    val openTab = tabs.find { it.key == openKey }
+    val placeholder = if (openTab == null || openKey.isRoom) {
+        stringResource(R.string.message_hint_all)
+    } else {
+        stringResource(R.string.message_hint_private_to, chatTitle(openTab))
+    }
     Surface(tonalElevation = 3.dp) {
         Column(
             modifier = Modifier
@@ -177,37 +263,11 @@ private fun Composer(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             problem?.let { Text(problemText(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                item {
-                    FilterChip(
-                        selected = recipientIds.isEmpty(),
-                        onClick = onSendToAll,
-                        label = { Text(stringResource(R.string.recipients_all)) },
-                    )
-                }
-                items(room.otherParticipants, key = { it.id }) { participant ->
-                    FilterChip(
-                        selected = participant.id in recipientIds,
-                        onClick = { onToggleRecipient(participant.id) },
-                        label = {
-                            Text(
-                                if (participant.gameMaster) {
-                                    stringResource(R.string.participant_game_master, participant.name)
-                                } else {
-                                    participant.name
-                                },
-                            )
-                        },
-                    )
-                }
-            }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it.take(MAX_TEXT_LENGTH) },
-                    placeholder = {
-                        Text(stringResource(if (recipientIds.isEmpty()) R.string.message_hint_all else R.string.message_hint_private))
-                    },
+                    placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     maxLines = MAX_INPUT_LINES,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { submit() }),

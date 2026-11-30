@@ -4,11 +4,18 @@
 
     <!-- Join -->
     <string name="join_title">Spiel-Chat</string>
-    <string name="join_hint">Code vom Spielleiter und deinen Namen eingeben.</string>
     <string name="code_label">Code</string>
     <string name="code_placeholder">z. B. K7MPQ2</string>
     <string name="name_label">Dein Name</string>
     <string name="join_button">Beitreten</string>
+    <string name="profile_hint">Dein Name gilt für alle Räume, denen du ab jetzt beitrittst.</string>
+    <string name="profile_you_are">Du bist %1$s.</string>
+    <string name="profile_change">Name ändern</string>
+    <string name="save">Speichern</string>
+    <string name="privacy">Datenschutz</string>
+    <string name="rooms_title">Deine Räume</string>
+    <string name="room_code">Code %1$s</string>
+    <string name="legacy_room_name">Bisheriger Raum</string>
 
     <!-- Room -->
     <string name="status_line">%1$s · %2$s</string>
@@ -16,18 +23,21 @@
     <string name="status_connected">verbunden</string>
     <string name="status_waiting">keine Verbindung, neuer Versuch …</string>
     <string name="leave">Verlassen</string>
+    <string name="rooms_back">Räume</string>
+    <string name="chat_room">Raum</string>
+    <string name="private_chat_new">+ PM</string>
+    <string name="private_chat_title">Neue private Nachricht</string>
+    <string name="private_chat_hint">Eine Person für einen 1:1-Chat, mehrere für einen Gruppen-Chat.</string>
+    <string name="private_chat_nobody">Noch niemand sonst im Raum.</string>
+    <string name="private_chat_open">Chat öffnen</string>
     <string name="leave_title">Raum verlassen?</string>
     <string name="leave_question">Mit dem Code kommst du wieder hinein, brauchst dann aber einen anderen Namen.</string>
     <string name="cancel">Abbrechen</string>
     <string name="no_messages">Noch keine Nachrichten.</string>
-    <string name="recipients_all">Alle</string>
     <string name="participant_game_master">%1$s (Spielleiter)</string>
     <string name="sender_you">Du</string>
-    <string name="audience_all">an alle</string>
-    <string name="audience_only">nur an %1$s</string>
-    <string name="audience_you">dich</string>
     <string name="message_hint_all">Nachricht an alle …</string>
-    <string name="message_hint_private">Private Nachricht …</string>
+    <string name="message_hint_private_to">Private Nachricht an %1$s …</string>
     <string name="send">Senden</string>
     <string name="image_loading">Bild wird geladen …</string>
     <string name="image_failed">Bild nicht verfügbar.</string>
@@ -44,7 +54,8 @@
     <string name="channel_connection">Verbindung zum Raum</string>
     <string name="connection_connected">Verbunden mit %1$s</string>
     <string name="connection_waiting">Verbindung zu %1$s wird aufgebaut</string>
+    <string name="connection_rooms">%1$d von %2$d Räumen verbunden</string>
     <string name="notification_image">Bild</string>
     <string name="notification_private">(privat) %1$s</string>
-    <string name="notification_line">%1$s: %2$s</string>
+    <string name="notification_room_line">%1$s · %2$s: %3$s</string>
 </resources>

@@ -46,6 +46,7 @@ class ChatRoomSessionTest {
         assertEquals(Connection.CONNECTED, session.state.value.connection)
         assertEquals(listOf(1L, 2L), session.state.value.messages.map { it.id })
         assertEquals(listOf(0L), api.afterIds)
+        assertEquals("newest id of the first load", 2L, session.state.value.historyId)
         assertTrue("the history gives no notification", received.isEmpty())
 
         api.listeners.single().onMessage(message(3, BO_ID))

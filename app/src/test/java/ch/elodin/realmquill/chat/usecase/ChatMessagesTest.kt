@@ -2,8 +2,6 @@ package ch.elodin.realmquill.chat.usecase
 
 import ch.elodin.realmquill.chat.BO_ID
 import ch.elodin.realmquill.chat.DM_ID
-import ch.elodin.realmquill.chat.OWN_ID
-import ch.elodin.realmquill.chat.ROOM
 import ch.elodin.realmquill.chat.info
 import ch.elodin.realmquill.chat.message
 import org.junit.Assert.assertEquals
@@ -35,12 +33,5 @@ class ChatMessagesTest {
     fun toggled_switchesTheRecipient() {
         assertEquals(listOf(BO_ID), emptyList<Long>().toggled(BO_ID))
         assertEquals(emptyList<Long>(), listOf(BO_ID).toggled(BO_ID))
-    }
-
-    @Test
-    fun audience_fromTheViewOfTheReader() {
-        assertEquals(Audience.All, message(1, DM_ID).audienceFor(ROOM))
-        assertEquals(Audience.Only(true, listOf("Bo")), message(2, DM_ID, recipientIds = listOf(OWN_ID, BO_ID)).audienceFor(ROOM))
-        assertEquals(Audience.Only(false, listOf("Spielleiter")), message(3, OWN_ID, recipientIds = listOf(DM_ID)).audienceFor(ROOM))
     }
 }

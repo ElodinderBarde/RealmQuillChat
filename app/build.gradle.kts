@@ -8,6 +8,11 @@ plugins {
 // realmquill.serverUrl=http://192.168.1.11:8081
 val serverUrl: String = providers.gradleProperty("realmquill.serverUrl").getOrElse("https://realmquill.com")
 
+// Release signature: keystore.properties in the project folder (not in Git, see README "Release signieren").
+// Without the file the release build stays unsigned; the debug build always works.
+val keystoreFile = rootProject.file("keystore.properties")
+val keystore = java.util.Properties().apply { if (keystoreFile.exists()) keystoreFile.inputStream().use(::load) }
+
 android {
     namespace = "ch.elodin.realmquill.chat"
     compileSdk {
@@ -20,13 +25,26 @@ android {
         applicationId = "ch.elodin.realmquill.chat"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        // Every release: versionCode + 1, otherwise Android refuses the update.
+        versionCode = 2
+        versionName = "1.1"
         buildConfigField("String", "SERVER_URL", "\"$serverUrl\"")
+    }
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystore.getProperty("storeFile"))
+                storePassword = keystore.getProperty("storePassword")
+                keyAlias = keystore.getProperty("keyAlias")
+                keyPassword = keystore.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             optimization {
                 enable = false
             }

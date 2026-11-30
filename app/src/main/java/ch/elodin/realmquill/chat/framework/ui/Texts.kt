@@ -3,7 +3,8 @@ package ch.elodin.realmquill.chat.framework.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import ch.elodin.realmquill.chat.R
-import ch.elodin.realmquill.chat.usecase.Audience
+import ch.elodin.realmquill.chat.adapter.ChatTab
+import ch.elodin.realmquill.chat.entity.ChatParticipant
 import ch.elodin.realmquill.chat.usecase.ChatProblem
 import ch.elodin.realmquill.chat.usecase.Connection
 import ch.elodin.realmquill.chat.usecase.ProblemKind
@@ -29,11 +30,10 @@ fun connectionText(connection: Connection): String = stringResource(
 )
 
 @Composable
-fun audienceText(audience: Audience): String = when (audience) {
-    Audience.All -> stringResource(R.string.audience_all)
-    is Audience.Only -> {
-        val you = stringResource(R.string.audience_you)
-        val names = if (audience.includesReader) listOf(you) + audience.otherNames else audience.otherNames
-        stringResource(R.string.audience_only, names.joinToString(", "))
-    }
-}
+fun participantLabel(participant: ChatParticipant): String =
+    if (participant.gameMaster) stringResource(R.string.participant_game_master, participant.name) else participant.name
+
+/** "Raum" for the room chat, else the names of the other members. */
+@Composable
+fun chatTitle(tab: ChatTab): String =
+    if (tab.key.isRoom) stringResource(R.string.chat_room) else tab.members.map { participantLabel(it) }.joinToString(", ")

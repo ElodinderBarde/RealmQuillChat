@@ -6,19 +6,24 @@ Native Android-App für die Spieler. Sie nutzt den Chat des RealmQuill-Backends
 
 ## Funktionen
 
-- **Beitreten:** Code des Raums und Name eingeben. Der Server ist fest eingebaut (`https://realmquill.com`).
-  Die App merkt sich den Zugang. Nach dem Neustart ist der Raum wieder offen.
-- **Nachrichten:** an alle oder an ausgewählte Teilnehmer (private Nachricht). Nachrichten des Spielleiters
-  haben einen farbigen Rahmen.
+- **Profil:** Der Name wird einmal festgelegt und gilt für alle Räume ("Name ändern" gilt nur für spätere
+  Beitritte). Kein Konto auf dem Server: jeder Raum hat einen eigenen Zugang (Token).
+- **Mehrere Räume:** Raumliste mit Zähler für neue Nachrichten. Beitreten nur mit dem Code. Der Server ist fest
+  eingebaut (`https://realmquill.com`). "Räume" führt zurück zur Liste, die Verbindung bleibt offen.
+- **Chats im Raum:** Reiter "Raum" (an alle) und ein Reiter pro privatem Chat. "+ PM" öffnet einen 1:1-Chat
+  (eine Person) oder einen Gruppen-Chat (mehrere). Der Chat ergibt sich aus Absender und Empfängern, gleiche
+  Teilnehmer = gleicher Chat (`usecase/ChatThreads.kt`, dieselben Regeln wie die Web-App). Nachrichten des
+  Spielleiters haben einen farbigen Rahmen.
 - **Bilder vom Spielleiter:** Karten und NPC-Bilder. Ein Tippen zeigt das Bild gross.
   - Zoomen und Verschieben: mit zwei Fingern.
   - Doppeltippen: zurück zur ganzen Ansicht.
   - Tippen: Bild schliessen.
 - **Push:** Neue Nachrichten kommen sofort. Nach einem Unterbruch (WLAN, Standby) verbindet die App neu und
   lädt die verpassten Nachrichten.
-- **Hintergrund:** Solange der Spieler im Raum ist, hält ein Vordergrunddienst die Verbindung offen. Eine
-  leise Benachrichtigung "Verbunden mit ..." zeigt ihn an. Ist die App nicht sichtbar, meldet eine
-  Benachrichtigung jede neue Nachricht.
+- **Hintergrund:** Solange das Gerät in mindestens einem Raum ist, hält ein Vordergrunddienst eine Verbindung
+  pro Raum offen. Eine leise Benachrichtigung zeigt den Stand ("2 von 2 Räumen verbunden"). Ist die App nicht
+  sichtbar, meldet eine Benachrichtigung jede neue Nachricht mit Raumname; ein Tippen öffnet diesen Raum.
+- **Datenschutz:** Link auf `https://realmquill.com/datenschutz` im Profil und in der Raumliste.
 - **Verlassen:** löscht den Zugang auf dem Gerät. Mit dem Code kommt der Spieler wieder hinein, braucht dann
   aber einen anderen Namen, da Namen im Raum eindeutig sind.
 
@@ -57,6 +62,27 @@ erlaubt nur HTTPS. Danach die Zeile wieder entfernen, sonst zeigt jeder weitere 
 Ohne Handy: `adb reverse tcp:8081 tcp:8081` leitet `localhost:8081` des Handys oder Emulators auf den PC
 um. Dann `realmquill.serverUrl=http://localhost:8081`.
 
+## Release signieren
+
+Android installiert nur signierte Apps, und ein Update nur mit **demselben Schlüssel**. Geht der Keystore
+verloren, müssen alle Spieler die App deinstallieren und neu installieren.
+
+1. Keystore einmal anlegen, **ausserhalb** des Projekts und sicher aufbewahren (Backup):
+   `keytool -genkeypair -v -keystore C:\Users\<Name>\keys\realmquill-chat.jks -alias realmquill -keyalg RSA -keysize 4096 -validity 10000`
+2. `keystore.properties` im Projektordner anlegen (steht in `.gitignore`, nie committen):
+
+   ```properties
+   storeFile=C:/Users/<Name>/keys/realmquill-chat.jks
+   storePassword=...
+   keyAlias=realmquill
+   keyPassword=...
+   ```
+3. `versionCode` in `app/build.gradle.kts` erhöhen, dann `gradlew assembleRelease`.
+   Ergebnis: `app/build/outputs/apk/release/app-release.apk`.
+
+Ohne `keystore.properties` bleibt der Release-Build unsigniert (`app-release-unsigned.apk`), der Debug-Build
+funktioniert immer.
+
 ## Verteilung an die Spieler
 
 Release-Build (signiert) auf den Server laden. Die Seite `https://realmquill.com/chat` zeigt den Link
@@ -78,7 +104,7 @@ Für die Installation muss das Handy "Unbekannte Apps installieren" für den Bro
 | Schicht | Paket | Inhalt |
 |---|---|---|
 | Entity | `entity` | `ChatRoom`, `ChatParticipant`, `ChatMessage`, `ChatAccess` |
-| Use Case | `usecase` | `ChatRoomSession` (Push, Wiederverbinden, verpasste Nachrichten), `ChatEntry` (Beitreten, Verlassen), Regeln der Nachrichtenliste, Serveradresse; Ports `ChatApi` und `ChatAccessStore` |
+| Use Case | `usecase` | `ChatRoomSession` (ein Raum: Push, Wiederverbinden, verpasste Nachrichten), `ChatRoomSessions` (alle Räume), `ChatEntry` (Profil, Beitreten, Verlassen), `ChatThreads` (Chats im Raum), Regeln der Nachrichtenliste, Serveradresse; Ports `ChatApi` und `ChatAccessStore` |
 | Adapter | `adapter` | `ChatViewModel` (Formular, Empfänger, Raum) |
 | Framework | `framework` | `OkHttpChatApi` (REST und Server-Sent Events), `SharedPreferencesChatAccessStore`, `ChatConnectionService` (Vordergrunddienst), `ChatNotifications`, `ChatImageCache`, Compose-Oberfläche, `AppContainer` (Composition Root) |
 
@@ -91,7 +117,8 @@ Die Use Cases hängen nicht von Android ab. Die Tests laufen auf der JVM.
 | Test | Prüft |
 |---|---|
 | `ChatRoomSessionTest` | Verlauf, Push, keine doppelten Nachrichten, Wiederverbinden mit verpassten Nachrichten, ungültiger Zugang, Senden |
-| `ChatMessagesTest`, `ServerAddressTest`, `ChatEntryTest` | reine Regeln |
+| `ChatMessagesTest`, `ServerAddressTest`, `ChatEntryTest`, `ChatThreadsTest` | reine Regeln (Profil, Raumliste, Chats) |
+| `ChatRoomSessionsTest` | eine Verbindung pro Raum, Schliessen entfernter Räume, Nachrichten mit Token |
 | `OkHttpChatApiTest` | HTTP-Vertrag mit dem Backend gegen einen lokalen Testserver (MockWebServer): Pfade, Header, JSON, Fehler, Push |
 | `LiveBackendTest` | gegen ein laufendes Test-Backend; ohne Umgebungsvariablen übersprungen |
 

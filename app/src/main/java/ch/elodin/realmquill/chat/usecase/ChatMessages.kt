@@ -1,7 +1,6 @@
 package ch.elodin.realmquill.chat.usecase
 
 import ch.elodin.realmquill.chat.entity.ChatMessage
-import ch.elodin.realmquill.chat.entity.ChatRoom
 
 // Pure rules of the message list (same rules as chatMessages.js of the web app).
 
@@ -18,18 +17,3 @@ fun List<ChatMessage>.lastStoredId(): Long = maxOfOrNull { it.id } ?: ChatMessag
 /** Recipient on or off; an empty list means "to all". */
 fun List<Long>.toggled(participantId: Long): List<Long> =
     if (participantId in this) this - participantId else this + participantId
-
-sealed interface Audience {
-    data object All : Audience
-
-    /** Private message: to the reader (includesReader) and/or to other participants. */
-    data class Only(val includesReader: Boolean, val otherNames: List<String>) : Audience
-}
-
-fun ChatMessage.audienceFor(room: ChatRoom): Audience {
-    if (recipientIds.isEmpty()) return Audience.All
-    val otherNames = recipientIds
-        .filter { it != room.participantId }
-        .mapNotNull { id -> room.participants.find { it.id == id }?.name }
-    return Audience.Only(room.participantId in recipientIds, otherNames)
-}

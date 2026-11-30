@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import ch.elodin.realmquill.chat.R
 import ch.elodin.realmquill.chat.entity.ChatMessage
 import ch.elodin.realmquill.chat.entity.ChatRoom
-import ch.elodin.realmquill.chat.usecase.audienceFor
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -62,7 +61,7 @@ fun MessageBubble(message: ChatMessage, room: ChatRoom, loadImage: suspend (Stri
             ) {
                 Text(sender, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    text = "${audienceText(message.audienceFor(room))} · ${TIME_FORMAT.format(message.createdAt)}",
+                    text = TIME_FORMAT.format(message.createdAt),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

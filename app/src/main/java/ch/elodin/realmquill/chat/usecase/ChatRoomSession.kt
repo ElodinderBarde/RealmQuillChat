@@ -29,12 +29,14 @@ data class RoomState(
     val problem: ChatProblem? = null,
     /** The token is no longer valid: the player must join again. */
     val denied: Boolean = false,
+    /** Newest message id after the first load; later messages of others count as new (unread). */
+    val historyId: Long? = null,
 )
 
 /**
- * The open room of this device: loads room and messages, keeps the push connection and connects again after
+ * One room of this device: loads room and messages, keeps the push connection and connects again after
  * a break. After a reconnect it loads the missed messages (by the last id), like the web app.
- * One instance per app: the UI and the background service share it.
+ * One instance per room ([ChatRoomSessions]): the UI and the background service share it.
  */
 class ChatRoomSession(
     private val api: ChatApi,
@@ -101,6 +103,7 @@ class ChatRoomSession(
                         StreamEvent.Ready -> {
                             mutableState.update { it.copy(connection = Connection.CONNECTED, problem = null) }
                             addMessages(api.messagesAfter(access, mutableState.value.messages.lastStoredId()), historyLoaded)
+                            if (!historyLoaded) mutableState.update { it.copy(historyId = it.messages.lastStoredId()) }
                             historyLoaded = true
                         }
                         is StreamEvent.Pushed -> {
