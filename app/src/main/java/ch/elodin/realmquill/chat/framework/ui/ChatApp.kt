@@ -35,7 +35,6 @@ fun ChatApp(viewModel: ChatViewModel, loadImage: suspend (String) -> ImageBitmap
         val form by viewModel.form.collectAsStateWithLifecycle()
         JoinScreen(
             form = form,
-            onServerChange = viewModel::changeServer,
             onCodeChange = viewModel::changeCode,
             onNameChange = viewModel::changeName,
             onJoin = viewModel::join,

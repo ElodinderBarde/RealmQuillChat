@@ -6,8 +6,8 @@ Native Android-App für die Spieler. Sie nutzt den Chat des RealmQuill-Backends
 
 ## Funktionen
 
-- **Beitreten:** Server, Code des Raums und Name eingeben. Die App merkt sich den Zugang. Nach dem Neustart ist
-  der Raum wieder offen.
+- **Beitreten:** Code des Raums und Name eingeben. Der Server ist fest eingebaut (`https://realmquill.com`).
+  Die App merkt sich den Zugang. Nach dem Neustart ist der Raum wieder offen.
 - **Nachrichten:** an alle oder an ausgewählte Teilnehmer (private Nachricht). Nachrichten des Spielleiters
   haben einen farbigen Rahmen.
 - **Bilder vom Spielleiter:** Karten und NPC-Bilder. Ein Tippen zeigt das Bild gross.
@@ -26,7 +26,19 @@ Native Android-App für die Spieler. Sie nutzt den Chat des RealmQuill-Backends
 
 - Android 8.0 (API 26) oder neuer.
 - Android Studio mit AGP 9.2.1 und Gradle 9.4.1, dieselben Versionen wie die Studio-Vorlage.
-- Das RealmQuill-Backend läuft auf dem PC des Spielleiters.
+- Das RealmQuill-Backend ist unter `https://realmquill.com` erreichbar (Server des Spielleiters, Cloudflare Tunnel).
+
+## Server-Adresse
+
+Die Adresse ist ein Build-Wert (`BuildConfig.SERVER_URL`), Standard `https://realmquill.com`. Für einen Test
+gegen ein anderes Backend in `~/.gradle/gradle.properties` (nicht im Projekt, nicht im Git):
+
+```properties
+realmquill.serverUrl=http://192.168.1.11:8081
+```
+
+HTTP funktioniert nur im Debug-Build (`src/debug/res/xml/network_security_config.xml`). Der Release-Build
+erlaubt nur HTTPS. Danach die Zeile wieder entfernen, sonst zeigt jeder weitere Build auf diesen Server.
 
 ## Testen im Heimnetz
 
@@ -39,24 +51,25 @@ Native Android-App für die Spieler. Sie nutzt den Chat des RealmQuill-Backends
 4. **IP-Adresse des PCs:** mit `ipconfig` ermitteln, Eintrag "IPv4-Adresse" des WLAN- oder LAN-Adapters,
    zum Beispiel `192.168.1.20`.
 5. **App:** in Android Studio öffnen, Handy per USB oder WLAN-Debugging verbinden, **Run**.
-6. **In der App eingeben:**
-   - Server: `192.168.1.20:8081`
-   - Code und Name.
+6. **Server-Adresse:** `realmquill.serverUrl=http://192.168.1.20:8081` setzen (siehe oben), Debug-Build.
+7. **In der App eingeben:** Code und Name.
 
 Ohne Handy: `adb reverse tcp:8081 tcp:8081` leitet `localhost:8081` des Handys oder Emulators auf den PC
-um. Als Server dann `localhost:8081` eingeben.
+um. Dann `realmquill.serverUrl=http://localhost:8081`.
 
-Den Spielern geben: `app/build/outputs/apk/debug/app-debug.apk`, gebaut mit `gradlew assembleDebug`. Für
-die Installation muss das Handy "Unbekannte Apps installieren" für den Dateimanager oder Browser erlauben.
+## Verteilung an die Spieler
+
+Release-Build (signiert) auf den Server laden. Die Seite `https://realmquill.com/chat` zeigt den Link
+**Android-App herunterladen**. Ablage auf dem Server: siehe `deploy/README.md` im Repository WorldQuill.
+Für die Installation muss das Handy "Unbekannte Apps installieren" für den Browser erlauben.
 
 ## Sicherheit
 
 - **Token:** Der Zugang zum Raum ist ein zufälliger Token. Das Backend speichert nur dessen SHA-256-Hash.
   - Die App speichert den Token nur im privaten Speicher der App.
   - Backup und Gerätewechsel sind ausgeschlossen (`allowBackup=false`, `data_extraction_rules.xml`).
-- **HTTP:** Die App erlaubt HTTP, weil das Backend im Heimnetz kein Zertifikat hat
-  (`res/xml/network_security_config.xml`).
-  - Für einen Server im Internet: nur HTTPS, `cleartextTrafficPermitted="false"`.
+- **HTTPS:** Der Release-Build erlaubt nur HTTPS (`src/main/res/xml/network_security_config.xml`). Nur der
+  Debug-Build erlaubt HTTP für Tests im Heimnetz (`src/debug/res/xml/network_security_config.xml`).
 - **Login:** Mit `AUTH_ENABLED=false` erreicht jedes Gerät im WLAN das ganze Backend, nicht nur den Chat. Für
   Spiele mit fremden Geräten im Netz den Login einschalten. Der Chat der Spieler braucht keinen Login.
 

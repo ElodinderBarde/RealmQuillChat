@@ -5,9 +5,6 @@
     <!-- Join -->
     <string name="join_title">Spiel-Chat</string>
     <string name="join_hint">Code vom Spielleiter und deinen Namen eingeben.</string>
-    <string name="server_label">Server</string>
-    <string name="server_placeholder">z. B. 192.168.1.20:8081</string>
-    <string name="server_help">Adresse des Spielleiter-PCs mit Port (vom Spielleiter)</string>
     <string name="code_label">Code</string>
     <string name="code_placeholder">z. B. K7MPQ2</string>
     <string name="name_label">Dein Name</string>
@@ -37,8 +34,8 @@
     <string name="image_description">Bild vom Spielleiter</string>
 
     <!-- Problems -->
-    <string name="problem_invalid_server">Die Serveradresse ist ungültig. Beispiel: 192.168.1.20:8081</string>
-    <string name="problem_network">Server nicht erreichbar. Prüfe Adresse, WLAN und Firewall des PCs.</string>
+    <string name="problem_invalid_server">Die Serveradresse der App ist ungültig. Bitte die aktuelle App herunterladen.</string>
+    <string name="problem_network">Server nicht erreichbar. Prüfe die Internetverbindung.</string>
     <string name="problem_denied">Zugang nicht mehr gültig. Der Raum ist vielleicht geschlossen.</string>
     <string name="problem_server">Fehler auf dem Server.</string>
 

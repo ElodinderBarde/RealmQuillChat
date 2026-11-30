@@ -1,6 +1,7 @@
 package ch.elodin.realmquill.chat.framework
 
 import android.content.Context
+import ch.elodin.realmquill.chat.BuildConfig
 import ch.elodin.realmquill.chat.framework.http.OkHttpChatApi
 import ch.elodin.realmquill.chat.framework.image.ChatImageCache
 import ch.elodin.realmquill.chat.framework.notification.ChatNotifications
@@ -9,6 +10,7 @@ import ch.elodin.realmquill.chat.framework.storage.SharedPreferencesChatAccessSt
 import ch.elodin.realmquill.chat.usecase.ChatApi
 import ch.elodin.realmquill.chat.usecase.ChatEntry
 import ch.elodin.realmquill.chat.usecase.ChatRoomSession
+import ch.elodin.realmquill.chat.usecase.normalizeServerUrl
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -24,7 +26,11 @@ class AppContainer(context: Context) {
     )
 
     val session = ChatRoomSession(api, appScope)
-    val entry = ChatEntry(api, SharedPreferencesChatAccessStore(context))
+    // A wrong build property must fail at the start, not at the first join.
+    private val serverUrl = requireNotNull(normalizeServerUrl(BuildConfig.SERVER_URL)) {
+        "Invalid server address in the build configuration: ${BuildConfig.SERVER_URL}"
+    }
+    val entry = ChatEntry(api, SharedPreferencesChatAccessStore(context), serverUrl)
     val images = ChatImageCache(session::image)
     val notifications = ChatNotifications(context)
     val connectionService = ConnectionServiceControl(context)

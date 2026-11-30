@@ -27,11 +27,10 @@ import androidx.compose.ui.unit.dp
 import ch.elodin.realmquill.chat.R
 import ch.elodin.realmquill.chat.adapter.JoinForm
 
-/** Server, code of the game session and name of the player. */
+/** Code of the game session and name of the player. The server is fixed in the build configuration. */
 @Composable
 fun JoinScreen(
     form: JoinForm,
-    onServerChange: (String) -> Unit,
     onCodeChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
     onJoin: () -> Unit,
@@ -48,16 +47,6 @@ fun JoinScreen(
         ) {
             Text(stringResource(R.string.join_title), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.join_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedTextField(
-                value = form.serverUrl,
-                onValueChange = onServerChange,
-                label = { Text(stringResource(R.string.server_label)) },
-                placeholder = { Text(stringResource(R.string.server_placeholder)) },
-                supportingText = { Text(stringResource(R.string.server_help)) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
-                modifier = Modifier.fillMaxWidth(),
-            )
             OutlinedTextField(
                 value = form.code,
                 onValueChange = onCodeChange,

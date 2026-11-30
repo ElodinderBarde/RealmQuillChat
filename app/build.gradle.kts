@@ -3,6 +3,11 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Server of the chat. The player enters only the code of the room. For a test against another server
+// (e.g. the PC of the DM in the home network), set the property in ~/.gradle/gradle.properties:
+// realmquill.serverUrl=http://192.168.1.11:8081
+val serverUrl: String = providers.gradleProperty("realmquill.serverUrl").getOrElse("https://realmquill.com")
+
 android {
     namespace = "ch.elodin.realmquill.chat"
     compileSdk {
@@ -17,6 +22,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "SERVER_URL", "\"$serverUrl\"")
     }
 
     buildTypes {
@@ -32,6 +38,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     testOptions {
         // android.jar stubs (Log, Uri) must not break the pure unit tests.

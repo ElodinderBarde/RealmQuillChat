@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Debug only: HTTP allowed, for realmquill.serverUrl=http://<IP>:8081 in the home network (no certificate there).
+    The release build uses src/main/res/xml/network_security_config.xml (HTTPS only).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

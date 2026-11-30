@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The game runs in the home network: the backend on the PC of the DM has no HTTPS certificate there,
-    and its IP address changes. Therefore HTTP is allowed. For a server on the internet use HTTPS only
-    and set cleartextTrafficPermitted to false.
+    Release: the app talks only HTTPS to the fixed server (build property realmquill.serverUrl).
+    The debug build has its own copy in src/debug that allows HTTP, for a test against the PC in the home network.
 -->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true" />
+    <base-config cleartextTrafficPermitted="false" />
 </network-security-config>

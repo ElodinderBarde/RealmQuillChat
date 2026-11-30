@@ -15,20 +15,25 @@ class SharedPreferencesChatAccessStore(context: Context) : ChatAccessStore {
     private val preferences = context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
 
     override fun load(): StoredEntry {
-        val serverUrl = preferences.getString(SERVER_KEY, null).orEmpty()
         val token = preferences.getString(TOKEN_KEY, null)
+        // The server belongs to the access: a token is valid only on the server that issued it.
+        val serverUrl = preferences.getString(SERVER_KEY, null)
         return StoredEntry(
-            serverUrl = serverUrl,
             name = preferences.getString(NAME_KEY, null).orEmpty(),
-            access = token?.let { ChatAccess(serverUrl, it) },
+            access = if (token != null && serverUrl != null) ChatAccess(serverUrl, token) else null,
         )
     }
 
     override fun save(entry: StoredEntry) {
         preferences.edit {
-            putString(SERVER_KEY, entry.access?.serverUrl ?: entry.serverUrl)
             putString(NAME_KEY, entry.name)
-            if (entry.access == null) remove(TOKEN_KEY) else putString(TOKEN_KEY, entry.access.token)
+            if (entry.access == null) {
+                remove(TOKEN_KEY)
+                remove(SERVER_KEY)
+            } else {
+                putString(TOKEN_KEY, entry.access.token)
+                putString(SERVER_KEY, entry.access.serverUrl)
+            }
         }
     }
 

@@ -23,14 +23,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class JoinForm(
-    val serverUrl: String = "",
     val code: String = "",
     val name: String = "",
     val busy: Boolean = false,
     val problem: ChatProblem? = null,
 ) {
     val canJoin: Boolean
-        get() = !busy && serverUrl.isNotBlank() && code.isNotBlank() && name.isNotBlank()
+        get() = !busy && code.isNotBlank() && name.isNotBlank()
 }
 
 /** Join form and open room. The room itself lives in [ChatRoomSession], so that it outlives the screen. */
@@ -51,15 +50,13 @@ class ChatViewModel(private val entry: ChatEntry, private val session: ChatRoomS
 
     init {
         val saved = entry.saved()
-        mutableForm.value = JoinForm(serverUrl = saved.serverUrl, name = saved.name)
+        mutableForm.value = JoinForm(name = saved.name)
         saved.access?.let(::enter)
         viewModelScope.launch {
             session.state.map { it.denied }.distinctUntilChanged().filter { it }
                 .collect { leave(ChatProblem(ProblemKind.DENIED)) }
         }
     }
-
-    fun changeServer(value: String) = mutableForm.update { it.copy(serverUrl = value, problem = null) }
 
     fun changeCode(value: String) = mutableForm.update {
         it.copy(code = value.filter(Char::isLetterOrDigit).uppercase().take(MAX_CODE_LENGTH), problem = null)
@@ -73,7 +70,7 @@ class ChatViewModel(private val entry: ChatEntry, private val session: ChatRoomS
         mutableForm.update { it.copy(busy = true, problem = null) }
         viewModelScope.launch {
             try {
-                enter(entry.join(current.serverUrl, current.code, current.name))
+                enter(entry.join(current.code, current.name))
                 mutableForm.update { it.copy(code = "", busy = false) }
             } catch (e: ChatApiException) {
                 mutableForm.update { it.copy(busy = false, problem = e.problem) }
