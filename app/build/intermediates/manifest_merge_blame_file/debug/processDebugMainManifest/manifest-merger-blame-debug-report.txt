@@ -1,0 +1,183 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="ch.elodin.realmquill.chat"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="26"
+8-->INJECTED
+9        android:targetSdkVersion="36" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:4:5-67
+11-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+12-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:5:5-77
+12-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:5:22-74
+13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+13-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:6:5-77
+13-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:6:22-74
+14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+14-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:7:5-94
+14-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:7:22-91
+15
+16    <permission
+16-->[androidx.core:core:1.17.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\45e1671a8f6703dc029f0b01b7592884\transformed\core-1.17.0\AndroidManifest.xml:22:5-24:47
+17        android:name="ch.elodin.realmquill.chat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+17-->[androidx.core:core:1.17.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\45e1671a8f6703dc029f0b01b7592884\transformed\core-1.17.0\AndroidManifest.xml:23:9-81
+18        android:protectionLevel="signature" />
+18-->[androidx.core:core:1.17.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\45e1671a8f6703dc029f0b01b7592884\transformed\core-1.17.0\AndroidManifest.xml:24:9-44
+19
+20    <uses-permission android:name="ch.elodin.realmquill.chat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- allowBackup off: the token of the room must not leave the device. -->
+20-->[androidx.core:core:1.17.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\45e1671a8f6703dc029f0b01b7592884\transformed\core-1.17.0\AndroidManifest.xml:26:5-97
+20-->[androidx.core:core:1.17.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\45e1671a8f6703dc029f0b01b7592884\transformed\core-1.17.0\AndroidManifest.xml:26:22-94
+21    <application
+21-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:10:5-37:19
+22        android:name="ch.elodin.realmquill.chat.framework.ChatApplication"
+22-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:11:9-50
+23        android:allowBackup="false"
+23-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:12:9-36
+24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+24-->[androidx.core:core:1.17.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\45e1671a8f6703dc029f0b01b7592884\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
+25        android:dataExtractionRules="@xml/data_extraction_rules"
+25-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:13:9-65
+26        android:debuggable="true"
+27        android:extractNativeLibs="false"
+27-->INJECTED
+28        android:fullBackupContent="false"
+28-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:14:9-42
+29        android:icon="@mipmap/ic_launcher"
+29-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:15:9-43
+30        android:label="@string/app_name"
+30-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:17:9-41
+31        android:networkSecurityConfig="@xml/network_security_config"
+31-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:18:9-69
+32        android:roundIcon="@mipmap/ic_launcher"
+32-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:16:9-48
+33        android:supportsRtl="true"
+33-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:19:9-35
+34        android:testOnly="true"
+35        android:theme="@style/Theme.RealmQuillChat" >
+35-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:20:9-52
+36        <activity
+36-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:21:9-31:20
+37            android:name="ch.elodin.realmquill.chat.framework.ui.MainActivity"
+37-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:22:13-54
+38            android:exported="true"
+38-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:23:13-36
+39            android:launchMode="singleTask"
+39-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:24:13-44
+40            android:windowSoftInputMode="adjustResize" >
+40-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:25:13-55
+41            <intent-filter>
+41-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:26:13-30:29
+42                <action android:name="android.intent.action.MAIN" />
+42-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:27:17-69
+42-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:27:25-66
+43
+44                <category android:name="android.intent.category.LAUNCHER" />
+44-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:29:17-77
+44-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:29:27-74
+45            </intent-filter>
+46        </activity>
+47
+48        <service
+48-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:33:9-36:63
+49            android:name="ch.elodin.realmquill.chat.framework.service.ChatConnectionService"
+49-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:34:13-68
+50            android:exported="false"
+50-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:35:13-37
+51            android:foregroundServiceType="remoteMessaging" />
+51-->C:\dev\RealmQuillChat\app\src\main\AndroidManifest.xml:36:13-60
+52
+53        <activity
+53-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\cad6c7bc9c6a76adde19e8628ee6b192\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+54            android:name="androidx.compose.ui.tooling.PreviewActivity"
+54-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\cad6c7bc9c6a76adde19e8628ee6b192\transformed\ui-tooling\AndroidManifest.xml:24:13-71
+55            android:exported="true" />
+55-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\cad6c7bc9c6a76adde19e8628ee6b192\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+56
+57        <uses-library
+57-->[androidx.window:window:1.5.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\7fb9370a441d6d3e83d20cdf5cf7e2cc\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+58            android:name="androidx.window.extensions"
+58-->[androidx.window:window:1.5.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\7fb9370a441d6d3e83d20cdf5cf7e2cc\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+59            android:required="false" />
+59-->[androidx.window:window:1.5.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\7fb9370a441d6d3e83d20cdf5cf7e2cc\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+60        <uses-library
+60-->[androidx.window:window:1.5.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\7fb9370a441d6d3e83d20cdf5cf7e2cc\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+61            android:name="androidx.window.sidecar"
+61-->[androidx.window:window:1.5.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\7fb9370a441d6d3e83d20cdf5cf7e2cc\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+62            android:required="false" />
+62-->[androidx.window:window:1.5.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\7fb9370a441d6d3e83d20cdf5cf7e2cc\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+63
+64        <provider
+64-->[androidx.emoji2:emoji2:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\70fe65286a31c5ae05f3291c2d716f55\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+65            android:name="androidx.startup.InitializationProvider"
+65-->[androidx.emoji2:emoji2:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\70fe65286a31c5ae05f3291c2d716f55\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+66            android:authorities="ch.elodin.realmquill.chat.androidx-startup"
+66-->[androidx.emoji2:emoji2:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\70fe65286a31c5ae05f3291c2d716f55\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+67            android:exported="false" >
+67-->[androidx.emoji2:emoji2:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\70fe65286a31c5ae05f3291c2d716f55\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+68            <meta-data
+68-->[androidx.emoji2:emoji2:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\70fe65286a31c5ae05f3291c2d716f55\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+69                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+69-->[androidx.emoji2:emoji2:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\70fe65286a31c5ae05f3291c2d716f55\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+70                android:value="androidx.startup" />
+70-->[androidx.emoji2:emoji2:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\70fe65286a31c5ae05f3291c2d716f55\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+71            <meta-data
+71-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\60cb6535e35f58fce90b64c34cb56b64\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:29:13-31:52
+72                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+72-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\60cb6535e35f58fce90b64c34cb56b64\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:30:17-78
+73                android:value="androidx.startup" />
+73-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\60cb6535e35f58fce90b64c34cb56b64\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:31:17-49
+74            <meta-data
+74-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+75                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+75-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+76                android:value="androidx.startup" />
+76-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+77        </provider>
+78
+79        <receiver
+79-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+80            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+80-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+81            android:directBootAware="false"
+81-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+82            android:enabled="true"
+82-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+83            android:exported="true"
+83-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+84            android:permission="android.permission.DUMP" >
+84-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+85            <intent-filter>
+85-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+86                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+87            </intent-filter>
+88            <intent-filter>
+88-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+89                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+89-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+89-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+90            </intent-filter>
+91            <intent-filter>
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+92                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+92-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+92-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+93            </intent-filter>
+94            <intent-filter>
+94-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+95                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+95-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+95-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\roberto.marchese\.gradle\caches\9.4.1\transforms\90a177f55c271d6029d4765b9fb35d05\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+96            </intent-filter>
+97        </receiver>
+98    </application>
+99
+100</manifest>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The game runs in the home network: the backend on the PC of the DM has no HTTPS certificate there,
+    and its IP address changes. Therefore HTTP is allowed. For a server on the internet use HTTPS only
+    and set cleartextTrafficPermitted to false.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
